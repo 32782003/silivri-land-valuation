@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 
 import yaml
 
@@ -21,15 +22,21 @@ for p in (PRIVATE, PUBLIC, LAYERS, MODELS, FIGURES, MAPS, TEMPLATES):
     p.mkdir(parents=True, exist_ok=True)
 
 
+_JOIN_LOCK = Lock()
+
+
 def _join_parts(folder: Path):
     """Large files may be shipped as <name>.part01, .part02 … – join them once on first use."""
-    for first in folder.glob("*.part01"):
-        target = first.with_suffix("")
-        parts = sorted(folder.glob(target.name + ".part*"))
-        if not target.exists():
-            with open(target, "wb") as out:
-                for part in parts:
+    with _JOIN_LOCK:                                 # several app sessions may start at once
+        for first in folder.glob("*.part01"):
+            target = first.with_suffix("")
+            if target.exists():
+                continue
+            tmp = folder / f"{target.name}.tmp"      # a half-written file never gets the final name
+            with open(tmp, "wb") as out:
+                for part in sorted(folder.glob(target.name + ".part*")):
                     out.write(part.read_bytes())
+            tmp.replace(target)
 
 
 _join_parts(LAYERS)
