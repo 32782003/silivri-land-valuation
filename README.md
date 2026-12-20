@@ -14,7 +14,6 @@
 **Hosted system:** https://silivri-land-valuation-cme434.streamlit.app  ·  **Zenodo DOI:** 10.5281/zenodo.25452984
 
 > Names, student numbers, the app URL and the DOI are set in one place: `config.yaml` (the app reads them from there).
-;
 ---
 
 ## 1. What it does
@@ -25,7 +24,7 @@ support system** for land buyers, appraisers, municipalities and planners.
 > ⚠️ Results are guidance only and **not an official appraisal** by a licensed valuation expert.
 
 ## 2. Study area and listings
-* **Study area:** Silivri district, İstanbul (≈ 870 km²). Sentinel-2 RGB image dated **2026-07-27**
+* **Study area:** Silivri district, İstanbul (≈ 860 km²). Sentinel-2 RGB image dated **2026-07-27**
   (`outputs/figures/study_area_s2.png`; GEE version: `gee/01_sentinel2_rgb_silivri.js`).
 * **Listings:** 300 *Satılık Arsa* listings collected **manually** from publicly visible pages (emlakjet.com,
   remax.com.tr, sahibinden.com) on **2026-12-01 … 2026-12-03**. No scraping tools or bots were used.
@@ -52,10 +51,15 @@ gabari, tapu, date, features). İlan No and URLs are in `data/private/` which is
 All feature layers are stored in `backend/layers/` (30 m grid, EPSG:32635), so the features of **any** location are
 computed locally – the running application calls **no** external API (no GEE, no Google Maps).
 `gee/02_extract_rs_features.js` reproduces the remote-sensing features in Google Earth Engine (and adds VIIRS night lights)
-for cross-checking.
+for cross-checking, and `gee/04_check_rs_features.js` computes them at the 300 listings.
+
+> **Correction (2026-12-20).** The 2026 Sentinel-2 scenes already include the BOA reflectance offset, but the first
+> version (release v1.0.0) subtracted it again, so the 2026 NDVI, NDBI and MNDWI were wrong. `src/valuation/opendata.py` now
+> checks the scene metadata, and the layers, model, maps and tables in this repository were rebuilt. Random Forest is still
+> the best model (R² 0.727 now, 0.733 before).
 
 ## 4. Results
-**Spatial autocorrelation:** Global Moran's I = **0.5158** (z = 19.881, p = 0.001,
+**Spatial autocorrelation:** Global Moran's I = **0.5158** (z = 19.911, p = 0.001,
 KNN k = 8, 999 permutations). LISA: 80 High-High, 68 Low-Low,
 16 High-Low, 5 Low-High (`outputs/figures/lisa_map.png`).
 
@@ -64,10 +68,10 @@ over 5 hyper-parameter sets (`outputs/model_tuning.csv`):
 
 | Model            |    R2 |   RMSE_TL_m2 |   MAE_TL_m2 |   R2_log |   MAPE_% |   R2_fold_std |
 |:-----------------|------:|-------------:|------------:|---------:|---------:|--------------:|
-| RandomForest     | 0.733 |       3828.3 |      2298   |    0.806 |     33.3 |         0.079 |
-| LightGBM         | 0.715 |       3958   |      2324.8 |    0.806 |     33.3 |         0.079 |
-| XGBoost          | 0.714 |       3962.5 |      2325.3 |    0.8   |     34.4 |         0.087 |
-| Ridge (baseline) | 0.676 |       4217.3 |      2712.6 |    0.74  |     40.8 |         0.069 |
+| RandomForest     | 0.727 |       3876.9 |      2341.1 |    0.805 |     33.5 |         0.076 |
+| LightGBM         | 0.713 |       3972.3 |      2390.6 |    0.798 |     34.2 |         0.053 |
+| XGBoost          | 0.704 |       4032.8 |      2394.2 |    0.802 |     33.9 |         0.073 |
+| Ridge (baseline) | 0.674 |       4232.4 |      2737.4 |    0.735 |     41.3 |         0.083 |
 
 Best model: **Random Forest** (`models/model_v1.joblib`). SHAP (`outputs/figures/shap_beeswarm.png`) – most important:
 `emsal`, `road_density_1km`, `log_area_m2`, `builtup_share_500m`, `hisseli`, `dist_coast_m`, `dist_centre_m`, `dist_university_m`.
@@ -86,7 +90,6 @@ Best model: **Random Forest** (`models/model_v1.joblib`). SHAP (`outputs/figures
 | Upload new listings and feature data (CSV/GeoJSON template, column + coordinate validation, error messages) | 📤 Data & model update |
 | Retrain, re-predict, before/after accuracy, model version + date, version switch | 📤 Data & model update |
 | Download results (CSV, GeoJSON, GeoTIFF, ZIP) | ⬇️ Downloads |
-
 | Overview: key results (listings, median values, R², RMSE, Moran's I) and links to every tool | 🏠 Overview |
 
 The interface is bilingual: **English** (default) and **Türkçe**, switched in the sidebar. Every page shows the project
@@ -119,6 +122,8 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 Rebuild everything: `python run_pipeline.py` (add `--download` to re-download the open data; all other steps are offline).
+Step 03 reads the private listing files in `data/private/`, which are not published. Without them, run `scripts/04…09` one by one:
+they use only the public files.
 
 On Windows you can also double-click `start_app.bat`.
 
