@@ -12,8 +12,8 @@ project:
     - name: "Eda Nur Balyiyen"
       student_no: "2210213072"
   github_url: "https://github.com/32782003/silivri-land-valuation"
-  app_url: "https://silivri-land-valuation.streamlit.app"
-  zenodo_doi: "10.5281/zenodo.XXXXXXX"
+  app_url: "https://silivri-land-valuation-cme434.streamlit.app"
+  zenodo_doi: "10.5281/zenodo.25452984"
 
 study_area:
   il: "İstanbul"

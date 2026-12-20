@@ -1,7 +1,7 @@
 # A GIS and ML-Based Land Parcel Valuation System for Decision Support – Silivri (İstanbul)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://silivri-land-valuation.streamlit.app)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25452984.svg)](https://doi.org/10.5281/zenodo.25452984)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://silivri-land-valuation-cme434.streamlit.app)
 
 **Course:** CME434 Geographic Information Systems – Department of Computer Engineering, Karabük University
 **Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
@@ -11,7 +11,7 @@
 | Elif Zehra Ünal | 2210213052 |
 | Eda Nur Balyiyen | 2210213072 |
 
-**Hosted system:** https://silivri-land-valuation.streamlit.app  ·  **Zenodo DOI:** 10.5281/zenodo.XXXXXXX
+**Hosted system:** https://silivri-land-valuation-cme434.streamlit.app  ·  **Zenodo DOI:** 10.5281/zenodo.25452984
 
 > Names, student numbers, the app URL and the DOI are set in one place: `config.yaml` (the app reads them from there).
 
