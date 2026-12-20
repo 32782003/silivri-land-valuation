@@ -86,6 +86,8 @@ def s2_band(scene: str, band: str, dst_transform, dst_shape, dst_crs, meta: dict
         key = {"B02": "blue", "B03": "green", "B04": "red", "B08": "nir", "B11": "swir16", "B12": "swir22"}[band]
         rb = meta["assets"][key].get("raster:bands", [{}])[0]
         scale, offset = rb.get("scale", 1e-4), rb.get("offset", 0.0)
+        if meta["properties"].get("earthsearch:boa_offset_applied"):
+            offset = 0.0                                       # the stored values already include the offset
     return arr * scale + offset
 
 
