@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# Project configuration. Edit the group members before publishing.
+# ---------------------------------------------------------------------------
+project:
+  title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support – Silivri (İstanbul)"
+  short_title: "Silivri Arsa Değerleme Sistemi"
+  course: "CME434 Geographic Information Systems, Karabük University"
+  supervisor: "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
+  members:            # name + student number of every group member
+    - name: "Elif Zehra Ünal"
+      student_no: "2210213052"
+    - name: "Eda Nur Balyiyen"
+      student_no: "2210213072"
+  github_url: "https://github.com/32782003/silivri-land-valuation"
+  app_url: "https://silivri-land-valuation.streamlit.app"
+  zenodo_doi: "10.5281/zenodo.XXXXXXX"
+
+study_area:
+  il: "İstanbul"
+  ilce: "Silivri"
+  crs_projected: "EPSG:32635"     # WGS 84 / UTM zone 35N
+  crs_geographic: "EPSG:4326"
+  buffer_m: 1500                   # buffer around the district for layers
+  grid_res_m: 30                   # resolution of the feature stack & value map
+  city_centre: {lat: 41.0737, lon: 28.2465, name: "Silivri Belediyesi / Kent Meydanı"}
+
+sources:
+  overture_release: "2026-12-16.0"
+  s2_scene_2026: ["35/T/PF/2026/7/S2A_35TPF_20260727_1_L2A", "35/T/NF/2026/7/S2A_35TNF_20260727_0_L2A"]
+  s2_scene_2019: ["35/T/PF/2019/7/S2B_35TPF_20190727_0_L2A", "35/T/NF/2019/7/S2B_35TNF_20190727_0_L2A"]
+
+valuation:
+  fair_band: 0.15          # ±15 % → underpriced / fair / overpriced
+  reference_parcel:        # parcel profile used for the land value / index maps
+    imar_group: "Konut İmarlı"
+    area_m2: 500
+    emsal: 0.5
+    gabari: 6.5
+    hisseli: 0
+    sahibinden: 0

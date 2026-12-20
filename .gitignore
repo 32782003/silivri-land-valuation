@@ -1,0 +1,8 @@
+# raw listing data (İlan No, URL) is NOT published – keep it in the private report appendix
+data/private/
+data/uploads/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support – Silivri (İstanbul)"
+authors:
+  - family-names: "Ünal"
+    given-names: "Elif Zehra"
+  - family-names: "Balyiyen"
+    given-names: "Eda Nur"
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+doi: 10.5281/zenodo.XXXXXXX
+notes: "CME434 Geographic Information Systems, Karabük University. Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"

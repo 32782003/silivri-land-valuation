@@ -1,0 +1,41 @@
+{
+  "admin": {
+    "source": "Overture Maps divisions, release 2026-12-16.0",
+    "date": "2026-12-16.0",
+    "resolution": "vector"
+  },
+  "sentinel2_2026": {
+    "source": "Copernicus Sentinel-2 L2A (ESA), COGs from AWS Open Data / Element84",
+    "date": "2026-07-27",
+    "resolution": "10–20 m, resampled to 30 m",
+    "scenes": [
+      "35/T/PF/2026/7/S2A_35TPF_20260727_1_L2A",
+      "35/T/NF/2026/7/S2A_35TNF_20260727_0_L2A"
+    ]
+  },
+  "sentinel2_2019": {
+    "source": "Copernicus Sentinel-2 L2A (ESA), COGs from AWS Open Data / Element84",
+    "date": "2019-07-27",
+    "resolution": "10–20 m, resampled to 30 m",
+    "scenes": [
+      "35/T/PF/2019/7/S2B_35TPF_20190727_0_L2A",
+      "35/T/NF/2019/7/S2B_35TNF_20190727_0_L2A"
+    ]
+  },
+  "dem": {
+    "source": "Copernicus DEM GLO-30 (ESA/Airbus), AWS Open Data",
+    "date": "2011–2015 (TanDEM-X)",
+    "resolution": "30 m"
+  },
+  "worldcover": {
+    "source": "ESA WorldCover 10 m 2021 v200, AWS Open Data",
+    "date": "2021",
+    "resolution": "10 m → share per 30 m cell"
+  },
+  "vectors": {
+    "source": "OpenStreetMap contributors via Overture Maps, release 2026-12-16.0 (transportation/segment, places/place, base/water, base/land_use)",
+    "date": "2026-12-16.0",
+    "resolution": "vector"
+  },
+  "download_date": "2026-12-19"
+}
