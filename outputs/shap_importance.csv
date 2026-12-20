@@ -1,0 +1,37 @@
+,mean_abs_shap
+emsal,0.4269
+road_density_1km,0.3154
+log_area_m2,0.0599
+builtup_share_500m,0.0541
+hisseli,0.0516
+dist_coast_m,0.0465
+dist_centre_m,0.0388
+dist_university_m,0.0166
+dist_transit_m,0.0162
+dist_school_m,0.0157
+dist_park_m,0.0143
+ndbi_change_2019_2026,0.0142
+imar = Tarla / Arazi,0.0135
+dist_main_road_m,0.0096
+dist_any_road_m,0.0088
+cropland_share_500m,0.0085
+dist_river_m,0.0084
+mndwi_100m,0.0074
+tree_share_500m,0.0065
+ndbi_100m,0.0056
+dist_motorway_m,0.0049
+elevation_m,0.0049
+ndvi_100m,0.0045
+dist_hospital_m,0.0044
+slope_deg,0.0042
+emsal_missing,0.0041
+imar = Bilinmiyor,0.0027
+gabari,0.0025
+imar = Diğer İmarlı,0.0025
+gabari_missing,0.0015
+sahibinden,0.0014
+imar = Sanayi / Depo,0.0012
+imar = Konut İmarlı,0.0011
+imar = Villa İmarlı,0.0009
+imar = Bağ & Bahçe,0.0004
+imar = Ticari İmarlı,0.0002

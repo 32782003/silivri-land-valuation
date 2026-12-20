@@ -1,0 +1,19 @@
+[
+  {
+    "version": 1,
+    "date": "2026-12-19 21:40",
+    "model": "RandomForest",
+    "params": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "n_train": 300,
+    "cv_R2": 0.7334,
+    "cv_RMSE_TL_m2": 3828.3,
+    "cv_MAE_TL_m2": 2298.0,
+    "file": "model_v1.joblib",
+    "note": "initial model – 300 listings collected 2026-12-01…03"
+  }
+]

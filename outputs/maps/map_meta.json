@@ -1,0 +1,14 @@
+{
+  "model_version": 1,
+  "model": "RandomForest",
+  "median_tl_m2": 6088.931640625,
+  "reference_parcel": {
+    "imar_group": "Konut İmarlı",
+    "area_m2": 500,
+    "emsal": 0.5,
+    "gabari": 6.5,
+    "hisseli": 0,
+    "sahibinden": 0
+  },
+  "grid_res_m": 30.0
+}

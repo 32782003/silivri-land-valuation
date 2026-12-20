@@ -1,0 +1,5 @@
+Model,Best parameters,R2,RMSE_TL_m2,MAE_TL_m2,R2_log,MAPE_%,R2_fold_std
+RandomForest,"{""n_estimators"": 300, ""max_depth"": null, ""min_samples_leaf"": 1, ""max_features"": 1.0}",0.733,3828.3,2298.0,0.806,33.3,0.079
+LightGBM,"{""n_estimators"": 1000, ""learning_rate"": 0.02, ""num_leaves"": 7, ""min_child_samples"": 8, ""subsample"": 0.8, ""subsample_freq"": 1, ""colsample_bytree"": 0.6}",0.715,3958.0,2324.8,0.806,33.3,0.079
+XGBoost,"{""n_estimators"": 600, ""learning_rate"": 0.03, ""max_depth"": 4, ""subsample"": 0.8, ""colsample_bytree"": 0.7, ""min_child_weight"": 3}",0.714,3962.5,2325.3,0.8,34.4,0.087
+Ridge (baseline),"{""alphas"": [0.1, 1.0, 10.0, 100.0]}",0.676,4217.3,2712.6,0.74,40.8,0.069
