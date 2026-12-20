@@ -33,7 +33,8 @@ from streamlit_folium import st_folium  # noqa: E402
 from i18n import (LANGS, class_name, cols, facility_name, feat_name, imar_name, kimden_name, label_name,  # noqa: E402
                   lang, num, t, tapu_name)
 from valuation import features as F  # noqa: E402
-from valuation.config import ADMIN_PATH, DATA, FIGURES, MODELS, OUTPUTS, PUBLIC, VECTORS_PATH, cfg  # noqa: E402
+from valuation.config import (ADMIN_PATH, DATA, FIGURES, LAYERS, MODELS, OUTPUTS, PUBLIC, VECTORS_PATH,  # noqa: E402
+                              _join_parts, cfg)
 from valuation.mapping import (INDEX_BINS, INDEX_COLORS, colorize, fair_label, legend_png,  # noqa: E402
                                mahalle_stats, png_bytes, predict_surface, tif_bytes, to_index, to_web_mercator)
 from valuation.modeling import (active_version, listings_features, load_bundle, load_registry, predict_tl,  # noqa: E402
@@ -46,6 +47,7 @@ C = cfg()
 P = C["project"]
 UPLOADS = DATA / "uploads"
 UPLOADS.mkdir(parents=True, exist_ok=True)
+_join_parts(LAYERS)          # also after an update while the server keeps running
 CENTER = [41.165, 28.19]
 FAIR = C["valuation"]["fair_band"]
 REF = C["valuation"]["reference_parcel"]
@@ -113,14 +115,27 @@ iframe{border-radius:12px}
 
 
 # ============================================================================ cached backend state
-@st.cache_resource(show_spinner="Loading feature layers …")
-def get_stack():
+def file_token(path: Path) -> int:
+    """Cache key that changes when a layer or model file is replaced (e.g. after an update from GitHub)."""
+    return path.stat().st_mtime_ns
+
+
+@st.cache_resource(show_spinner="Loading feature layers …", max_entries=1)
+def _stack(token: int) -> F.FeatureStack:
     return F.FeatureStack.load()
 
 
-@st.cache_resource(show_spinner="Loading model …")
-def get_bundle(version: int):
+def get_stack() -> F.FeatureStack:
+    return _stack(file_token(F.STACK_PATH))
+
+
+@st.cache_resource(show_spinner="Loading model …", max_entries=3)
+def _bundle(version: int, token: int) -> dict:
     return load_bundle(version)
+
+
+def get_bundle(version: int) -> dict:
+    return _bundle(version, file_token(MODELS / f"model_v{version}.joblib"))
 
 
 @st.cache_data(show_spinner=False)
@@ -181,7 +196,7 @@ def legend(kind, vmin, vmax, title):
 
 
 def stack_token() -> str:
-    return f"{F.STACK_PATH.stat().st_mtime_ns}"
+    return f"{file_token(F.STACK_PATH)}-{file_token(MODELS / f'model_v{ver()}.joblib')}"
 
 
 def ver() -> int:
