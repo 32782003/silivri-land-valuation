@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"id": "0", "type": "Feature", "properties": {"layer": "transit", "name": "Yeni metro istasyonu (örnek)"}, "geometry": {"type": "Point", "coordinates": [28.23, 41.079]}}, {"id": "1", "type": "Feature", "properties": {"layer": "park", "name": "Yeni park (örnek)"}, "geometry": {"type": "Point", "coordinates": [28.19, 41.085]}}]}
