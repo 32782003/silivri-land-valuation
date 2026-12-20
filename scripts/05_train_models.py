@@ -44,7 +44,7 @@ ml = comp[comp.Model != "Ridge (baseline)"]
 best_name = ml.iloc[0]["Model"]
 b = best[best_name]
 bundle = make_bundle(best_name, b["params"], X, y, medians, b["metrics"], version=1,
-                     note="initial model – 300 listings collected 2026-12-01…03")
+                     note="initial model – 300 listings collected 2026-12-01…03, corrected 2026 spectral indices")
 print("best model:", best_name, "→", save_bundle(bundle))
 
 # ---- figures: CV blocks, observed vs predicted, SHAP
