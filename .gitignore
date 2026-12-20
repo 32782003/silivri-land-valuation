@@ -6,3 +6,6 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
+# joined from the .part01, .part02 ... files on first use
+backend/layers/feature_stack.tif
+backend/layers/s2_indices_2026.tif

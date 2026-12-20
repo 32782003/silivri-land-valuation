@@ -22,7 +22,7 @@ STEPS = [
     ("09_qgis_styles.py", "QGIS stil dosyaları (.qml)"),
 ]
 
-download = "--download" in sys.argv or not (ROOT / "backend/layers/feature_stack.tif").exists()
+download = "--download" in sys.argv or not any((ROOT / "backend/layers").glob("feature_stack.tif*"))   # .part01 … are joined by config.py
 has_private = (ROOT / "data/private/Silivri_Satilik_Arsa_GIS_Dataset.xlsx").exists()
 for script, title in STEPS:
     if script.startswith("01") and not download:

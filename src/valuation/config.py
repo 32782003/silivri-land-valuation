@@ -30,8 +30,6 @@ def _join_parts(folder: Path):
             with open(target, "wb") as out:
                 for part in parts:
                     out.write(part.read_bytes())
-        for part in parts:
-            part.unlink()
 
 
 _join_parts(LAYERS)

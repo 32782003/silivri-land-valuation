@@ -1,37 +1,37 @@
 ,RandomForest,XGBoost,LightGBM
-ndvi_100m,0.0052,0.0036,0.0273
-ndbi_100m,0.0043,0.0045,0.0198
-mndwi_100m,0.0065,0.0061,0.0318
-ndbi_change_2019_2026,0.0113,0.0091,0.0472
-elevation_m,0.005,0.0095,0.0332
-slope_deg,0.0037,0.0051,0.0323
-builtup_share_500m,0.0435,0.0692,0.0457
-tree_share_500m,0.0051,0.0056,0.0353
-cropland_share_500m,0.0075,0.0057,0.0528
-dist_centre_m,0.0254,0.0155,0.022
-dist_motorway_m,0.0046,0.0046,0.0317
-dist_main_road_m,0.0076,0.0062,0.0458
-dist_any_road_m,0.0053,0.0074,0.0163
-road_density_1km,0.3341,0.1535,0.04
-dist_transit_m,0.0077,0.0103,0.0335
-dist_school_m,0.0087,0.0164,0.0363
-dist_hospital_m,0.0046,0.0056,0.0352
-dist_park_m,0.01,0.0075,0.054
-dist_university_m,0.011,0.0126,0.0377
-dist_coast_m,0.0303,0.0529,0.0388
-dist_river_m,0.0061,0.0076,0.0353
-emsal,0.3715,0.2461,0.033
-emsal_missing,0.0017,0.0172,0.0058
-gabari,0.0026,0.0068,0.021
-gabari_missing,0.001,0.018,0.0045
-log_area_m2,0.0442,0.0079,0.1267
-hisseli,0.0195,0.0465,0.0178
-sahibinden,0.0009,0.0036,0.0032
-imar = Tarla / Arazi,0.0059,0.1962,0.007
-imar = Bağ & Bahçe,0.0001,0.0066,0.0063
-imar = Villa İmarlı,0.0006,0.0083,0.002
-imar = Konut İmarlı,0.0007,0.0049,0.005
-imar = Ticari İmarlı,0.0,0.0046,0.0
-imar = Sanayi / Depo,0.0005,0.0086,0.0
-imar = Diğer İmarlı,0.0011,0.0025,0.0002
-imar = Bilinmiyor,0.0024,0.0036,0.0153
+ndvi_100m,0.0062,0.0046,0.0196
+ndbi_100m,0.004,0.0038,0.02
+mndwi_100m,0.0113,0.01,0.0412
+ndbi_change_2019_2026,0.007,0.0069,0.0325
+elevation_m,0.0045,0.006,0.0371
+slope_deg,0.0035,0.0047,0.0321
+builtup_share_500m,0.043,0.0465,0.0471
+tree_share_500m,0.0054,0.0058,0.04
+cropland_share_500m,0.0073,0.007,0.0696
+dist_centre_m,0.0253,0.0169,0.0238
+dist_motorway_m,0.0047,0.0096,0.0292
+dist_main_road_m,0.0077,0.0085,0.0504
+dist_any_road_m,0.0053,0.0123,0.0096
+road_density_1km,0.3349,0.1522,0.0442
+dist_transit_m,0.0075,0.0115,0.0442
+dist_school_m,0.009,0.0206,0.0354
+dist_hospital_m,0.0042,0.0071,0.0342
+dist_park_m,0.0098,0.0068,0.0504
+dist_university_m,0.0115,0.0099,0.0358
+dist_coast_m,0.0286,0.0481,0.0362
+dist_river_m,0.0061,0.0071,0.0292
+emsal,0.3713,0.2867,0.04
+emsal_missing,0.0017,0.0201,0.0033
+gabari,0.0028,0.0142,0.0112
+gabari_missing,0.0012,0.0149,0.0017
+log_area_m2,0.0444,0.0087,0.1275
+hisseli,0.0192,0.061,0.0208
+sahibinden,0.0009,0.0032,0.0021
+imar = Tarla / Arazi,0.0062,0.1542,0.0067
+imar = Bağ & Bahçe,0.0002,0.0054,0.0112
+imar = Villa İmarlı,0.0008,0.0046,0.0012
+imar = Konut İmarlı,0.0006,0.0064,0.0021
+imar = Ticari İmarlı,0.0,0.0,0.0
+imar = Sanayi / Depo,0.0004,0.0086,0.0
+imar = Diğer İmarlı,0.0011,0.0019,0.0
+imar = Bilinmiyor,0.0023,0.0041,0.0104
