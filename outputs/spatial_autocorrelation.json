@@ -4,7 +4,7 @@
   "n": 300,
   "morans_I": 0.5158,
   "expected_I": -0.0033,
-  "z_score": 20.181,
+  "z_score": 19.911,
   "p_value_permutation": 0.001,
   "permutations": 999,
   "lisa_counts": {
