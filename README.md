@@ -14,7 +14,7 @@
 **Hosted system:** https://silivri-land-valuation-cme434.streamlit.app  ·  **Zenodo DOI:** 10.5281/zenodo.25452984
 
 > Names, student numbers, the app URL and the DOI are set in one place: `config.yaml` (the app reads them from there).
-
+;
 ---
 
 ## 1. What it does
